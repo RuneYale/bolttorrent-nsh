@@ -1,0 +1,78 @@
+BoltTorrent
+Copyright 2026 Piwqust
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+BoltTorrent is built on rqbit (https://github.com/ikatson/rqbit), version 9.1.0,
+Copyright 2021 Igor Katson, licensed under the Apache License, Version 2.0.
+The crates under crates/librqbit, crates/librqbit_core, crates/librqbit_lsd, crates/bencode,
+crates/buffers, crates/clone_to_owned, crates/sha1w, crates/peer_binary_protocol, crates/dht,
+crates/tracker_comms and crates/upnp come from rqbit; crates/dualstack_sockets comes from
+librqbit-dualstack-sockets 0.7.0 (https://github.com/ikatson/librqbit-dualstack-sockets),
+Copyright Igor Katson, Apache-2.0. vendor/schannel is schannel 0.1.30
+(https://github.com/steffengy/schannel-rs, MIT) with one flag changed. vendor/librqbit-utp is
+librqbit-utp 0.7.0 (https://github.com/ikatson/librqbit-utp), Copyright 2021 Igor Katson, Apache-2.0,
+with the two fixes made there after that release.
+
+Changes made to rqbit for BoltTorrent:
+  * removed rqbit's HTTP API, UPnP media server and Postgres store (BoltTorrent's own local server
+    in crates/bolttorrent_services stands in for the API);
+  * crates/dualstack_sockets: binding to one network adapter on Windows (IP_UNICAST_IF + adapter
+    address) and on macOS (IP_BOUND_IF + adapter address);
+  * crates/tracker_comms, crates/librqbit: tracker traffic through the adapter (own HTTP and DNS
+    client), seed-only mode per torrent, read-only file storage, the torrent list restored by
+    BoltTorrent (not by rqbit), counters kept across pauses, tracker status for the UI;
+  * crates/dht, crates/librqbit: DHT and uTP bound to the adapter, DHT names resolved through the
+    adapter's DNS, .torrent links fetched through the adapter, torrents created with the private
+    flag, a comment and one tracker per tier;
+  * crates/librqbit, crates/tracker_comms: a second, unbound session for Intake beside the
+    adapter-bound one; one upload limiter shared by both; per-torrent speed and peer limits
+    changed live; a session-wide peer cap; file priorities (high files picked first); tracker
+    lists changed in place and "announce now"; a blocklist loaded from a URL or a file and
+    swapped live, with banned peers; forgetting a torrent while keeping its fastresume data;
+    BitTorrent v2 and hybrid torrents; I2P through a SAM v3 bridge (crates/i2p_sam).
+
+BoltTorrent's own work: crates/bolttorrent_core (the engine: Air, seeding own files read-only through
+the adapter with a kill switch; Intake, downloads on the regular network), crates/bolttorrent_services
+(desktop services: settings, local server, Web UI and qBittorrent-compatible WebAPI, RSS, search,
+watch folders, notifications), crates/bolttorrent_winint (Windows integration, shared with the
+installer), crates/bolttorrent_desktop (the window, bolttorrent.exe and BoltTorrent.app), crates/bolttorrent_setup (the
+installer, bolttorrent-setup.exe) and crates/bolttorrent (the first window, bolttorrent-classic.exe).
+
+The windows use GPUI Kit (https://github.com/longbridge/gpui-kit, Copyright Longbridge,
+Apache-2.0), built on GPUI from Zed Industries (https://github.com/zed-industries/zed,
+Apache-2.0). GPUI Kit compiles in its own default icons, Lucide (https://lucide.dev, ISC; icons
+derived from Feather, MIT).
+
+The Inter typeface (https://rsms.me/inter/), Copyright 2016 The Inter Project Authors, is
+bundled in the window and the installer under the SIL Open Font License 1.1
+(crates/bolttorrent_desktop/assets/fonts/OFL.txt).
+
+The window's icons, and the installer window's (bolttorrent-setup.exe), are from the "with icons"
+set (https://github.com/withevergrow/withicons), line and solid, Copyright (c) 2026 with icons
+contributors, MIT License, with small changes; bundled as SVG files in
+crates/bolttorrent_desktop/assets/icons/ and crates/bolttorrent_setup/assets/icons/ (licence text in
+crates/bolttorrent_desktop/assets/icons/LICENSE.txt; the installer puts a copy, LICENSE-with-icons.txt,
+next to bolttorrent.exe):
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+  and associated documentation files (the "Software"), to deal in the Software without
+  restriction, including without limitation the rights to use, copy, modify, merge, publish,
+  distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+  Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or
+  substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+  BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+  DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Peer countries (off by default, Settings -> Connections) use the "IP to Country Lite" database
+by DB-IP (https://db-ip.com), licensed under the Creative Commons Attribution 4.0 International
+License (https://creativecommons.org/licenses/by/4.0/). BoltTorrent downloads it monthly into its
+data folder; it is not part of this repository or the installer.
+
+Other third-party components and their licences are listed in THIRD-PARTY-NOTICES.md.

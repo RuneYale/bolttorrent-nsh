@@ -1,0 +1,36 @@
+# schannel 0.1.30 (https://github.com/steffengy/schannel-rs, MIT, see LICENSE.md), with one
+# change for BoltTorrent: `TlsStream::validate` (src/tls_stream.rs) never lets Windows download a
+# missing issuer's certificate. Its address is in the certificate the server sent, and Windows
+# asks it over the regular network: a tracker could learn the address that Air hides.
+# The tests of the original are left out.
+
+[package]
+edition = "2018"
+rust-version = "1.71.0"
+name = "schannel"
+version = "0.1.30"
+authors = [
+    "Steven Fackler <sfackler@gmail.com>",
+    "Steffen Butzer <steffen.butzer@outlook.com>",
+]
+description = "Schannel bindings for rust, allowing SSL/TLS (e.g. https) without openssl"
+readme = "README.md"
+license = "MIT"
+repository = "https://github.com/steffengy/schannel-rs"
+publish = false
+
+[lib]
+name = "schannel"
+path = "src/lib.rs"
+
+[dependencies.windows-sys]
+version = "0.61"
+features = [
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+    "Win32_Security_Authentication_Identity",
+    "Win32_Security_Credentials",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_SystemInformation",
+]

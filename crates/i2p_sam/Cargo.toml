@@ -1,0 +1,28 @@
+[package]
+name = "librqbit-i2p-sam"
+version.workspace = true
+edition = "2024"
+description = "I2P for the torrent engine: a SAM v3 client, I2P destinations and addresses, and a fake SAM bridge for tests"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "i2p_sam"
+
+[features]
+# The in-process SAM bridge and I2P tracker used by tests.
+fake = []
+
+[dependencies]
+tokio = { workspace = true, features = ["net", "io-util", "sync", "time", "macros", "rt"] }
+tokio-util.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
+rand.workspace = true
+data-encoding.workspace = true
+crypto-hash.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+tempfile.workspace = true

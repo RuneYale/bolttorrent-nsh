@@ -1,0 +1,70 @@
+[package]
+name = "bolttorrent-core"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "Torrent engine on top of librqbit: adapter binding, kill switch, persistence"
+
+[dependencies]
+librqbit = { workspace = true, features = ["default-tls"] }
+# NAT-PMP and the embedded tracker's UPnP forwarding (Intake only).
+librqbit-upnp.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time", "sync", "fs", "net", "io-util"] }
+tokio-util.workspace = true
+anyhow.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+toml = "0.9"
+tracing.workspace = true
+parking_lot.workspace = true
+url.workspace = true
+# Only for a local indexer's .torrent links while Intake uses a proxy (the session's client
+# would send them through the proxy).
+reqwest = { workspace = true, features = ["default-tls"] }
+futures.workspace = true
+rand.workspace = true
+hex.workspace = true
+bytes.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+tempfile.workspace = true
+
+# "Remove with files" to the Recycle Bin when nobody is there to answer a question
+# (IFileOperation with a progress sink).
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
+windows-core = "0.62"
+
+# "Remove with files" to the Recycle Bin (SHFileOperationW); flushing downloaded data.
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "0.61"
+features = [
+    "Wdk_Storage_FileSystem",
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Registry",
+    "Win32_UI_Shell",
+]
+
+# "Remove with files" to the Trash; names, marks and room of files.
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "std",
+    "NSError",
+    "NSFileManager",
+    "NSObject",
+    "NSString",
+    "NSURL",
+] }
+
+[dev-dependencies]
+i2p_sam = { workspace = true, features = ["fake"] }
+tracing-subscriber = { workspace = true, features = ["fmt", "std", "env-filter"] }

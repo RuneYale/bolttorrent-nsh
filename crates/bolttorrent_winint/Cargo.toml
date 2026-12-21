@@ -1,0 +1,21 @@
+[package]
+name = "bolttorrent-winint"
+version = "2.4.1"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "BoltTorrent's Windows integration in HKCU (start with Windows, .torrent / magnet handlers, the notification sender) behind a registry trait, shared by the app and the installer"
+
+[dependencies]
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "0.61"
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+]
