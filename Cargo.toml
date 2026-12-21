@@ -1,0 +1,48 @@
+[package]
+name = "bolttorrent-nsh"
+version = "2.4.1"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+description = "BoltTorrent desktop UI built on Native Shell (NSH)"
+
+[workspace]
+
+[[bin]]
+name = "bolttorrent-nsh"
+path = "src/main.rs"
+
+[dependencies]
+# Native Shell (Pure Rust UI, no QuickJS)
+nsh-core = "0.10.1"
+nsh-base = "0.10.1"
+
+# BoltTorrent engine & services (standalone git dependency pinned to Piwqust/BoltTorrent)
+bolttorrent-core = { git = "https://github.com/Piwqust/BoltTorrent.git", rev = "da6cdd478dc6b5ca068c5cbfcda6c908e20304be" }
+bolttorrent-services = { git = "https://github.com/Piwqust/BoltTorrent.git", rev = "da6cdd478dc6b5ca068c5cbfcda6c908e20304be" }
+
+# Async & core utilities
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "net", "io-util"] }
+futures = "0.3"
+futures-timer = "3"
+async-channel = "2"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["clock"] }
+regex = "1"
+parking_lot = "0.12"
+tracing = "0.1"
+env_logger = "0.11"
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
+flate2 = "1"
+image = { version = "0.25", default-features = false }
+png = "0.18"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+nsh-platform-windows = { version = "0.10.1", default-features = false, features = ["svg", "net"] }
+
+[patch.crates-io]
+librqbit-dualstack-sockets = { git = "https://github.com/Piwqust/BoltTorrent.git", rev = "da6cdd478dc6b5ca068c5cbfcda6c908e20304be" }
+schannel = { git = "https://github.com/Piwqust/BoltTorrent.git", rev = "da6cdd478dc6b5ca068c5cbfcda6c908e20304be" }
+librqbit-utp = { git = "https://github.com/Piwqust/BoltTorrent.git", rev = "da6cdd478dc6b5ca068c5cbfcda6c908e20304be" }
